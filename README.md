@@ -9,6 +9,21 @@ interrupt-driven UART, and accepts commands on the same serial port. Between eve
 sleeps; a watchdog resets the chip if the main loop ever stalls, and the next boot reports why
 it restarted.
 
+Output of the firmware booting in the simavr simulator in CI (the simulator has no sensor
+attached, so its ADC reads 0 and the firmware reports a sensor fault and raises the alarm):
+
+```
+ATmega328P temperature monitor
+boot: power-on
+type help for commands
+t=27 raw=0 sensor=fault alarm=1
+t=1022 raw=0 sensor=fault alarm=1
+t=2022 raw=0 sensor=fault alarm=1
+```
+
+**Size:** 6.2 KB of flash (19% of 32 KB) and 712 bytes of RAM (35% of 2 KB), built with
+`avr-gcc -Os`.
+
 ## Hardware
 
 | Signal | Pin | Notes |
