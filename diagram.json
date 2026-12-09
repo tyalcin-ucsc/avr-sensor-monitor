@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-ntc-temperature-sensor",
+      "id": "ntc1",
+      "top": -140,
+      "left": 40,
+      "attrs": { "temperature": "24" }
+    }
+  ],
+  "connections": [
+    [ "ntc1:GND", "uno:GND.1", "black", [] ],
+    [ "ntc1:VCC", "uno:5V", "red", [] ],
+    [ "ntc1:OUT", "uno:A0", "green", [] ]
+  ],
+  "serialMonitor": { "display": "terminal", "newline": "lf" }
+}

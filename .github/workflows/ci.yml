@@ -1,0 +1,34 @@
+name: ci
+
+on: [push, pull_request]
+
+jobs:
+  host-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cc: [gcc, clang]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests (AddressSanitizer + UBSan)
+        run: make HOST_CC=${{ matrix.cc }} test
+
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the AVR toolchain and simulator
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq gcc-avr avr-libc binutils-avr simavr
+      - name: Build firmware for the ATmega328P
+        run: make firmware
+      - name: Run the firmware in the simavr simulator
+        run: |
+          timeout 3 simavr -m atmega328p -f 16000000 build/firmware.elf > build/sim.log 2>&1 || true
+          cat build/sim.log
+          grep -q "ATmega328P temperature monitor" build/sim.log
+          grep -q "boot: power-on" build/sim.log
+          grep -q "sensor=fault alarm=1" build/sim.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: build/firmware.*

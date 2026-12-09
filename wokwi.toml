@@ -1,0 +1,5 @@
+# Wokwi simulator configuration (Wokwi for VS Code or wokwi-cli).
+[wokwi]
+version = 1
+firmware = "build/firmware.hex"
+elf = "build/firmware.elf"
